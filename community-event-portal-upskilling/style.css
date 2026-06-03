@@ -1,0 +1,114 @@
+/* Universal Selector */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f4;
+    color: #333333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Header Styles */
+#mainHeader {
+    background: linear-gradient(to right, blue, purple);
+    padding: 20px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* Navigation Styles */
+nav {
+    margin-bottom: 20px;
+}
+
+nav a {
+    margin-right: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: red;
+}
+
+/* Section Headers */
+h2 {
+    background: linear-gradient(to right, #007BFF, #6610f2);
+    color: white;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+/* Group Selector */
+h3, p {
+    text-align: center;
+}
+
+/* Event Card Styles */
+.eventCard {
+    border: 2px solid black;
+    padding: 15px;
+    margin: 10px;
+    background-color: rgba(255,255,255,0.8);
+}
+
+/* Images */
+.eventImage {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+td, th {
+    border: 1px solid black;
+    padding: 10px;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Form Styles */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid blue;
+}
+
+/* Multi-column Layout */
+.newsArticle {
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid gray;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+
+    nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    .eventImage {
+        width: 100%;
+    }
+}

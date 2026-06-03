@@ -1,0 +1,15 @@
+.bi{
+    font-size:20px;
+}
+
+.bi-facebook::before{
+    content:"📘";
+}
+
+.bi-youtube::before{
+    content:"▶";
+}
+
+.bi-github::before{
+    content:"🐱";
+}

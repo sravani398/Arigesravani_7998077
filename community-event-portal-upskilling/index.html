@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Local Community Event Portal</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <!-- Internal CSS -->
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+    </style>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onbeforeunload="return confirmExit()">
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+
+    <main>
+
+        <div id="welcomeBanner">
+
+            <h1 id="mainHeader" class="highlight" style="color:red;">
+                Welcome to Community Event Portal
+            </h1>
+
+            <p>
+                Enjoy upcoming community activities!
+
+                <span style="color:red; font-weight:bold;">
+                    Special Offer: Free registration for first 50 users!
+                </span>
+            </p>
+        </div>
+
+        <section id="home">
+
+            <h2>Home</h2>
+
+            <p class="highlight">
+                Explore local events and community services.
+            </p>
+
+        </section>
+
+        <section id="events">
+
+            <h2>Past Community Events</h2>
+
+            <table>
+
+                <tr>
+
+                    <td class="eventCard">
+
+                        <img src="images/event1.jpg"
+                            alt="Music Festival"
+                            title="Music Festival"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+
+                        <p>Music Festival</p>
+
+                    </td>
+
+                    <td class="eventCard">
+
+                        <img src="images/event2.jpg"
+                            alt="Food Carnival"
+                            title="Food Carnival"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+
+                        <p>Food Carnival</p>
+
+                    </td>
+
+                    <td class="eventCard">
+
+                        <img src="images/event3.jpg"
+                            alt="Sports Meet"
+                            title="Sports Meet"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+
+                        <p>Sports Meet</p>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="eventCard">
+
+                        <img src="images/event4.jpg"
+                            alt="Dance Show"
+                            title="Dance Show"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+
+                        <p>Dance Show</p>
+
+                    </td>
+
+                    <td class="eventCard">
+
+                        <img src="images/event5.jpg"
+                            alt="Art Exhibition"
+                            title="Art Exhibition"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+
+                        <p>Art Exhibition</p>
+
+                    </td>
+
+                    <td class="eventCard">
+
+                        <img src="images/event6.jpg"
+                            alt="Book Fair"
+                            title="Book Fair"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+
+                        <p>Book Fair</p>
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </section>
+
+        <section>
+
+            <h2>Event Registration Form</h2>
+
+            <form id="registrationForm">
+
+                <label>Name:</label>
+
+                <input type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    required
+                    autofocus>
+
+                <label>Email:</label>
+
+                <input type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required>
+
+                <label>Select Date:</label>
+
+                <input type="date"
+                    id="date"
+                    required>
+
+                <label>Select Event Type:</label>
+
+                <select id="eventType"
+                    onchange="showFee()"
+                    required>
+
+                    <option value="">Choose Event</option>
+                    <option value="Music">Music Event</option>
+                    <option value="Sports">Sports Event</option>
+                    <option value="Art">Art Event</option>
+
+                </select>
+
+                <p id="feeDisplay"></p>
+
+                <label>Phone Number:</label>
+
+                <input type="text"
+                    id="phone"
+                    placeholder="Enter 10-digit number"
+                    onblur="validatePhone()"
+                    required>
+
+                <label>Feedback Message:</label>
+
+                <textarea id="feedback"
+                    placeholder="Enter your message"
+                    onkeyup="countCharacters()"></textarea>
+
+                <p id="charCount">Characters: 0</p>
+
+                <button type="button"
+                    onclick="showConfirmation()">
+
+                    Register Event
+
+                </button>
+
+                <br><br>
+
+                <output id="outputMessage"></output>
+
+            </form>
+
+        </section>
+
+        <section>
+
+            <h2>Community Promo Video</h2>
+
+            <video id="myVideo"
+                width="500"
+                controls
+                muted
+                oncanplay="videoReady()">
+
+                <source src="videos/promo.mp4" type="video/mp4">
+
+                Your browser does not support the video tag.
+
+            </video>
+
+            <br><br>
+
+            <button type="button" onclick="playVideo()">
+                Test Play Video
+            </button>
+
+            <p id="videoMessage"></p>
+
+        </section>
+
+        <section>
+
+            <h2>Find Nearby Events</h2>
+
+            <button onclick="findLocation()">
+                Find Nearby Events
+            </button>
+
+            <p id="locationResult"></p>
+
+        </section>
+
+        <section>
+
+            <h2>Community News Bulletin</h2>
+
+            <div class="newsArticle">
+
+                Community events and activities are happening this month.
+                Residents can join music, sports, food festivals,
+                and art programs.
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="contact">
+
+        <h3>Contact Us</h3>
+
+        <p>Email: support@communityportal.com</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

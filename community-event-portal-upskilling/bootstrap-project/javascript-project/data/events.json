@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Music Festival",
+    "category": "Music",
+    "location": "Chennai",
+    "date": "2026-08-20",
+    "seats": 50
+  },
+  {
+    "id": 2,
+    "name": "Baking Workshop",
+    "category": "Workshop",
+    "location": "Coimbatore",
+    "date": "2026-09-10",
+    "seats": 25
+  },
+  {
+    "id": 3,
+    "name": "Football Tournament",
+    "category": "Sports",
+    "location": "Madurai",
+    "date": "2026-10-15",
+    "seats": 40
+  }
+]
